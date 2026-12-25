@@ -11,12 +11,22 @@ from backend.app.main import app
 
 
 SAMPLE = Path(__file__).parents[2] / "data/samples/original/landscape_original.jpg"
-CAMERA_SAMPLE = Path(__file__).parents[2] / "data/corpus/real/cam_002.jpg"
 
 
 def _png_bytes() -> bytes:
     stream = BytesIO()
     Image.new("RGB", (32, 32), "white").save(stream, format="PNG")
+    return stream.getvalue()
+
+
+def _camera_jpeg_bytes() -> bytes:
+    """Return a JPEG with the camera Make and Model that qtable requires."""
+    exif = Image.Exif()
+    exif[0x010F] = "OLYMPUS"
+    exif[0x0110] = "SP800UZ"
+    stream = BytesIO()
+    with Image.open(SAMPLE) as image:
+        image.convert("RGB").resize((256, 256)).save(stream, format="JPEG", quality=90, exif=exif)
     return stream.getvalue()
 
 
@@ -82,7 +92,7 @@ def test_image_context_decodes_once() -> None:
 def test_api_exposes_training_calibration_metrics() -> None:
     response = TestClient(app).post(
         "/api/v1/analyze?detectors=qtable,c2pa,learned&include_maps=false",
-        files={"file": ("sample.jpg", CAMERA_SAMPLE.read_bytes(), "image/jpeg")},
+        files={"file": ("sample.jpg", _camera_jpeg_bytes(), "image/jpeg")},
     )
     assert response.status_code == 200
     detectors = {item["id"]: item for item in response.json()["detectors"]}
