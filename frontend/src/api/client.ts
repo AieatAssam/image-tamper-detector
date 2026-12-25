@@ -6,12 +6,7 @@ export const MAX_IMAGE_PIXELS = 50_000_000;
 export const ACCEPTED_FORMATS = ['JPEG', 'PNG', 'WEBP', 'TIFF'] as const;
 
 export type AnalysisErrorKind =
-  | 'file-too-large'
-  | 'unsupported-format'
-  | 'rate-limited'
-  | 'server-error'
-  | 'offline'
-  | 'aborted';
+  'file-too-large' | 'unsupported-format' | 'rate-limited' | 'server-error' | 'offline' | 'aborted';
 
 export class AnalysisError extends Error {
   constructor(
