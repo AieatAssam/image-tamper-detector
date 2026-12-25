@@ -18,7 +18,7 @@ numpy==2.5.2
 # Imported by backend/app/api/endpoints.py and backend/app/analysis/*.py.
 opencv-python-headless==4.14.0.94
 # Imported by backend/app/main.py, backend/app/api/endpoints.py, and backend/app/analysis/*.py.
-pillow==12.3.0
+pillow==13.0.0
 # Imported by backend/app/analysis/prnu.py and scripts/capture_baseline.py.
 scipy==1.18.1
 # Imported by backend/app/analysis/entropy.py and scripts/capture_baseline.py.

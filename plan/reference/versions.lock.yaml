@@ -55,7 +55,7 @@ backend_keep:
       is unchanged (`import cv2`). Do NOT install both. See decision D2 for why
       not 5.0.0.93.
   pillow:
-    pin: "==12.3.0"
+    pin: "==13.0.0"
     was: ">=8.3.1"
     requires_python: ">=3.10"
     evidence: "cp314 wheels present"
@@ -182,21 +182,21 @@ frontend:
     react-dom:        {pin: "19.2.8",  was: "^18.2.0", breaking_risk: HIGH}
     "@chakra-ui/react": {pin: "3.37.0", was: "^2.8.2", breaking_risk: CRITICAL}
     "@emotion/react": {pin: "11.14.0", was: "^11.11.3", breaking_risk: LOW}
-    axios:            {pin: "1.20.0",  was: "^1.6.7",  breaking_risk: LOW}
+    axios:            {pin: "1.23.0",  was: "^1.6.7",  breaking_risk: LOW}
     react-dropzone:   {pin: "20.1.1",  was: "^14.2.3", breaking_risk: HIGH,
                        note: "6 major versions. Verify the useDropzone() return shape and the `accept` option format before assuming the current call still compiles."}
     react-icons:      {pin: "5.7.0",   was: "^5.0.1",  breaking_risk: LOW,
                        note: "currently declared but NOT imported anywhere in src/. Remove unless S11 uses it."}
   devDependencies:
-    vite:                  {pin: "8.2.2",   was: "^5.0.8", breaking_risk: HIGH}
+    vite:                  {pin: "8.4.6",   was: "^5.0.8", breaking_risk: HIGH}
     "@vitejs/plugin-react": {pin: "6.1.1",  was: "^4.2.1", breaking_risk: MEDIUM}
     typescript:            {pin: "7.0.2",   was: "^5.2.2", breaking_risk: HIGH,
                             note: "TypeScript 7 is the native-port compiler. Stricter defaults and removed legacy flags. Expect tsconfig.json to need rewriting."}
     "@types/react":        {pin: "19.2.18", was: "^18.2.43"}
     "@types/react-dom":    {pin: "19.2.5",  was: "^18.2.17"}
     "@biomejs/biome":      {pin: "2.5.11",  was: "(new)", breaking_risk: NONE}
-    vitest:                {pin: "4.1.11",  was: "(new)"}
-    "@vitest/coverage-v8": {pin: "4.1.11",  was: "(new)"}
+    vitest:                {pin: "4.1.12",  was: "(new)"}
+    "@vitest/coverage-v8": {pin: "4.1.12",  was: "(new)"}
     "@testing-library/react": {pin: "16.3.3", was: "(new)"}
     jsdom:                 {pin: "30.0.1",  was: "(new)"}
   frontend_remove:
