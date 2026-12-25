@@ -15,24 +15,37 @@ jobs:
           cache: pip
       - run: pip install -r requirements-dev.txt
       - run: pytest backend/tests -q
+      # The real photos are not committed, so CI builds its corpus from crops of the
+      # committed sample and compares with a reference made the same way.
       - if: ${{ !cancelled() }}
-        run: python scripts/make_corpus.py --seed 20260828 --out data/corpus/synthetic
+        run: python scripts/make_corpus.py --seed 20260828 --out data/corpus/synthetic --crop-seeds /tmp/crop-seeds
       - if: ${{ !cancelled() }}
         run: python scripts/benchmark.py --out /tmp/benchmark.json --corpus synthetic
-      # CI intentionally uses only the deterministic synthetic tier.
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: benchmark
+          path: /tmp/benchmark.json
       - if: ${{ !cancelled() }}
         run: |
           python - <<'PY'
           import json
-          reference = json.load(open('benchmarks/REFERENCE.json'))
-          current = json.load(open('/tmp/benchmark.json'))
-          for detector, data in reference['detectors'].items():
-              old = next((x for x in data['metric_sets'] if x['corpus'] == 'synthetic'), None)
-              new = next((x for x in current['detectors'].get(detector, {}).get('metric_sets', []) if x['corpus'] == 'synthetic'), None)
-              if old and old['auc'] is not None:
-                  print(detector, old['auc'], new and new['auc'], flush=True)
-              if old and new and old['auc'] is not None and new['auc'] is not None:
-                  assert new['auc'] >= old['auc'] - 0.02, (detector, old['auc'], new['auc'])
+
+          def synthetic(path):
+              detectors = json.load(open(path))['detectors']
+              return {name: next(x for x in data['metric_sets'] if x['corpus'] == 'synthetic') for name, data in detectors.items()}
+
+          reference = synthetic('benchmarks/CI-REFERENCE.json')
+          current = synthetic('/tmp/benchmark.json')
+          failures = []
+          for detector, old in reference.items():
+              new = current.get(detector, {})
+              print(detector, 'auc', old['auc'], '->', new.get('auc'), 'errors', new.get('n_error'), flush=True)
+              if not new or new['n_error'] > old['n_error']:
+                  failures.append(detector)
+              elif old['auc'] is not None and (new['auc'] is None or new['auc'] < old['auc'] - 0.02):
+                  failures.append(detector)
+          assert not failures, failures
           PY
 
   frontend:

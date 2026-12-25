@@ -25,6 +25,8 @@ SOURCE_LABELS = {
     "gpt-4o-generated-receipt-01.png": "ai_generated",
     "gpt-4o-generated-receipt-02.png": "ai_generated",
 }
+CROP_SEEDS = tuple(f"landscape_crop_{n}.png" for n in range(4))
+SOURCE_LABELS.update(dict.fromkeys(CROP_SEEDS, "authentic"))
 
 
 def _source_label(source: Path) -> str:
@@ -61,6 +63,24 @@ def _real_camera_paths() -> list[Path]:
             SOURCE_LABELS[path.name] = "authentic"
             paths.append(path)
     return paths
+
+
+def write_crop_seeds(out: Path) -> Path:
+    """Write the four quadrants of the committed photo as seed images.
+
+    The real camera photos are not redistributed, so a clean checkout has one
+    authentic source. The quadrants give CI enough sources without a download.
+    They only suit regression checks: scores are not comparable with REFERENCE.json.
+    """
+    out.mkdir(parents=True, exist_ok=True)
+    with Image.open(ROOT / "data/samples/original/landscape_original.jpg") as image:
+        photo = image.convert("RGB")
+    width, height = photo.width // 2, photo.height // 2
+    for n, name in enumerate(CROP_SEEDS):
+        left, top = (n % 2) * width, (n // 2) * height
+        crop = photo.crop((left, top, left + width, top + height))
+        crop.resize((1536, 1024), Image.Resampling.LANCZOS).save(out / name)
+    return out
 
 
 def _jpeg_bytes(image: Image.Image, quality: int, exif: bytes | None = None, variant: int = 0) -> bytes:
@@ -365,8 +385,10 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--out", type=Path, default=Path("data/corpus/synthetic"))
     parser.add_argument("--seed-images", type=Path, default=Path("data/samples"))
+    parser.add_argument("--crop-seeds", type=Path, help="write network-free seeds to this directory and use them instead of --seed-images")
     args = parser.parse_args()
-    index = generate(args.seed, args.out, args.seed_images)
+    seed_images = write_crop_seeds(args.crop_seeds) if args.crop_seeds else args.seed_images
+    index = generate(args.seed, args.out, seed_images)
     counts = {label: sum(entry["label"] == label for entry in index["entries"]) for label in ("authentic", "manipulated")}
     print(f"generated {len(index['entries'])} entries: {counts['authentic']} authentic, {counts['manipulated']} manipulated")
     return 0
