@@ -1,7 +1,7 @@
 # ==============================================================================
 # versions.lock.yaml -- EMPIRICALLY RESOLVED, DO NOT EDIT FROM MEMORY
 # ==============================================================================
-# Every version below was read from the live PyPI / npm registry on 2026-08-28.
+# Every version below was read from the live PyPI / npm registry on 2026-12-25 (evidence notes date from 2026-08-28).
 # The `evidence` field records what was actually observed. Agents copy these
 # pins VERBATIM into requirements.txt / package.json.
 #
@@ -9,7 +9,7 @@
 # `resolution_commands` below and report the discrepancy.
 # ==============================================================================
 
-resolved_on: "2026-08-28"
+resolved_on: "2026-12-25"
 resolution_commands:
   pypi: |
     curl -s https://pypi.org/pypi/<NAME>/json | python3 -c 'import sys,json;d=json.load(sys.stdin)["info"];print(d["version"], d.get("requires_python"))'
@@ -34,7 +34,7 @@ python:
 # ------------------------------------------------------------------------------
 backend_keep:
   numpy:
-    pin: "==2.5.2"
+    pin: "==2.5.5"
     was: ">=1.21.0"
     requires_python: ">=3.12"
     evidence: "cp314 wheels present (numpy-2.5.2-cp314-cp314-macosx_11_0_arm64.whl et al)"
@@ -55,7 +55,7 @@ backend_keep:
       is unchanged (`import cv2`). Do NOT install both. See decision D2 for why
       not 5.0.0.93.
   pillow:
-    pin: "==12.3.0"
+    pin: "==13.0.0"
     was: ">=8.3.1"
     requires_python: ">=3.10"
     evidence: "cp314 wheels present"
@@ -83,34 +83,34 @@ backend_keep:
       (deprecated 0.19, REMOVED in 0.20). entropy.py stores self.selem but
       check every call site for a `selem=` keyword argument.
   PyWavelets:
-    pin: "==1.9.0"
+    pin: "==1.10.0"
     was: "(no specifier -- unpinned)"
     requires_python: ">=3.11"
     evidence: "pywavelets-1.9.0-cp314-cp314-macosx_11_0_arm64.whl"
     used_by: "prnu.py (import pywt, wavelet denoising)"
     breaking_risk: LOW
   fastapi:
-    pin: "==0.141.1"
+    pin: "==0.168.4"
     was: ">=0.104.1"
     requires_python: ">=3.10"
     breaking_risk: MEDIUM
     breaking_notes: "on_event handlers deprecated in favour of lifespan; Query/Path Annotated form now preferred"
   uvicorn:
-    pin: "==0.52.4"
+    pin: "==0.58.0"
     was: ">=0.24.0"
     breaking_risk: LOW
     extras: "[standard]"
   pydantic:
-    pin: "==2.13.5"
+    pin: "==2.14.4"
     was: ">=2.5.2"
     breaking_risk: LOW
     breaking_notes: "class Config is deprecated -> use model_config = ConfigDict(...). main.py uses class Config in two models."
   python-multipart:
-    pin: "==0.0.32"
+    pin: "==0.0.37"
     was: ">=0.0.6"
     breaking_risk: LOW
   c2pa-python:
-    pin: "==0.37.8"
+    pin: "==0.39.2"
     was: ">=0.6.0"
     requires_python: ">=3.10"
     evidence: "c2pa_python-0.37.8-py3-none-manylinux_2_28_x86_64.whl (pure py3-none, ABI independent)"
@@ -131,17 +131,17 @@ backend_keep:
       `validation_results` present ONLY when validation problems occurred.
       Handled by stage S09.
   pytest:
-    pin: "==9.1.1"
+    pin: "==9.2.0"
     was: "(unpinned)"
     breaking_risk: MEDIUM
     breaking_notes: "pytest 8+ removed nose-style setup/teardown; asyncio needs an explicit plugin"
   pytest-xdist:
-    pin: "==3.8.0"
+    pin: "==3.9.0"
     extras: "[psutil]"
 
 backend_add:
   httpx:
-    pin: "==0.28.1"
+    pin: "==0.29.0"
     reason: "required by fastapi.testclient.TestClient for the API integration tests added in S04"
     verify_before_pinning: true
     verify_command: "curl -s https://pypi.org/pypi/httpx/json | python3 -c 'import sys,json;print(json.load(sys.stdin)[\"info\"][\"version\"])'"
@@ -178,27 +178,27 @@ backend_remove:
 frontend:
   runtime_observed: {node: "24.17.0", npm: "11.13.0"}
   dependencies:
-    react:            {pin: "19.2.8",  was: "^18.2.0", breaking_risk: HIGH}
-    react-dom:        {pin: "19.2.8",  was: "^18.2.0", breaking_risk: HIGH}
-    "@chakra-ui/react": {pin: "3.37.0", was: "^2.8.2", breaking_risk: CRITICAL}
+    react:            {pin: "19.3.1",  was: "^18.2.0", breaking_risk: HIGH}
+    react-dom:        {pin: "19.3.1",  was: "^18.2.0", breaking_risk: HIGH}
+    "@chakra-ui/react": {pin: "3.38.0", was: "^2.8.2", breaking_risk: CRITICAL}
     "@emotion/react": {pin: "11.14.0", was: "^11.11.3", breaking_risk: LOW}
-    axios:            {pin: "1.20.0",  was: "^1.6.7",  breaking_risk: LOW}
-    react-dropzone:   {pin: "20.1.1",  was: "^14.2.3", breaking_risk: HIGH,
+    axios:            {pin: "1.23.0",  was: "^1.6.7",  breaking_risk: LOW}
+    react-dropzone:   {pin: "20.2.3",  was: "^14.2.3", breaking_risk: HIGH,
                        note: "6 major versions. Verify the useDropzone() return shape and the `accept` option format before assuming the current call still compiles."}
     react-icons:      {pin: "5.7.0",   was: "^5.0.1",  breaking_risk: LOW,
                        note: "currently declared but NOT imported anywhere in src/. Remove unless S11 uses it."}
   devDependencies:
-    vite:                  {pin: "8.2.2",   was: "^5.0.8", breaking_risk: HIGH}
-    "@vitejs/plugin-react": {pin: "6.1.1",  was: "^4.2.1", breaking_risk: MEDIUM}
-    typescript:            {pin: "7.0.2",   was: "^5.2.2", breaking_risk: HIGH,
+    vite:                  {pin: "8.4.6",   was: "^5.0.8", breaking_risk: HIGH}
+    "@vitejs/plugin-react": {pin: "6.4.0",  was: "^4.2.1", breaking_risk: MEDIUM}
+    typescript:            {pin: "7.1.2",   was: "^5.2.2", breaking_risk: HIGH,
                             note: "TypeScript 7 is the native-port compiler. Stricter defaults and removed legacy flags. Expect tsconfig.json to need rewriting."}
-    "@types/react":        {pin: "19.2.18", was: "^18.2.43"}
-    "@types/react-dom":    {pin: "19.2.5",  was: "^18.2.17"}
-    "@biomejs/biome":      {pin: "2.5.11",  was: "(new)", breaking_risk: NONE}
-    vitest:                {pin: "4.1.11",  was: "(new)"}
-    "@vitest/coverage-v8": {pin: "4.1.11",  was: "(new)"}
+    "@types/react":        {pin: "19.3.4", was: "^18.2.43"}
+    "@types/react-dom":    {pin: "19.3.0",  was: "^18.2.17"}
+    "@biomejs/biome":      {pin: "2.6.12",  was: "(new)", breaking_risk: NONE}
+    vitest:                {pin: "5.1.2",  was: "(new)"}
+    "@vitest/coverage-v8": {pin: "5.1.2",  was: "(new)"}
     "@testing-library/react": {pin: "16.3.3", was: "(new)"}
-    jsdom:                 {pin: "30.0.1",  was: "(new)"}
+    jsdom:                 {pin: "31.3.0",  was: "(new)"}
   frontend_remove:
     "@emotion/styled":
       reason: "Chakra UI v3 migration guide instructs `npm uninstall @emotion/styled framer-motion`"
@@ -215,29 +215,29 @@ optional_learned_model:
   # Installed ONLY by optional learned work, and ONLY into the `learned` extra. Never a hard dep.
   resolved_on: "2026-08-31"
   onnxruntime:
-    pin: "==1.29.0"
+    pin: "==1.32.0"
     requires_python: ">=3.11"
     evidence: "onnxruntime-1.29.0-cp314-cp314-manylinux_2_28_x86_64.whl"
   huggingface-hub:
-    pin: "==1.29.0"
+    pin: "==2.8.0"
     requires_python: ">=3.10"
     reason: "download the ONNX artifact by repo id + revision"
   torch:
-    pin: "==2.13.0"
+    pin: "==2.15.0"
     requires_python: ">=3.10"
     evidence: "PyPI JSON release query on 2026-08-31 lists cp314 wheels, including macOS arm64 and manylinux x86_64."
     consequence: "Permitted only in requirements-learned.txt; default requirements, CI, and Docker remain torch-free."
   torchvision:
-    pin: "==0.28.0"
+    pin: "==0.29.2"
     requires_python: ">=3.10"
     evidence: "PyPI JSON release query on 2026-08-31 lists cp314 wheels, including macOS arm64 and manylinux x86_64."
     consequence: "Permitted only in requirements-learned.txt; imported only through optional torch-backed detectors."
   diffusers:
-    pin: "==0.40.0"
+    pin: "==0.43.0"
     requires_python: ">=3.10"
     evidence: "PyPI JSON release query on 2026-08-31; Apache-2.0."
   open-clip-torch:
-    pin: "==3.3.0"
+    pin: "==4.3.0"
     requires_python: ">=3.9"
     evidence: "PyPI JSON release query on 2026-08-31; MIT."
   lpips:

@@ -1,10 +1,10 @@
 # Optional extra. Never install this for the default application.
 # Optional torch-backed runtimes share this extra; weights stay outside this repo.
 -r requirements.txt
-onnxruntime==1.29.0
-huggingface-hub==1.29.0
-torch==2.13.0
-torchvision==0.28.0
-diffusers==0.40.0
-open-clip-torch==3.3.0
+onnxruntime==1.32.0
+huggingface-hub==2.8.0
+torch==2.15.0
+torchvision==0.29.2
+diffusers==0.43.0
+open-clip-torch==4.3.0
 lpips==0.1.4

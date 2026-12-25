@@ -1,9 +1,5 @@
 export type Verdict =
-  | 'manipulated'
-  | 'likely_manipulated'
-  | 'inconclusive'
-  | 'likely_authentic'
-  | 'authentic';
+  'manipulated' | 'likely_manipulated' | 'inconclusive' | 'likely_authentic' | 'authentic';
 
 export type DetectorState = 'applicable' | 'not_applicable' | 'error';
 

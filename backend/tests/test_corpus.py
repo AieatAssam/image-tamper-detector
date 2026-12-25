@@ -24,8 +24,9 @@ def _load(name: str):
 def test_synthetic_corpus_is_reproducible_and_balanced(tmp_path: Path) -> None:
     generator = _load("make_corpus")
     left, right = tmp_path / "left", tmp_path / "right"
-    generator.generate(20260828, left, ROOT / "data/samples")
-    generator.generate(20260828, right, ROOT / "data/samples")
+    seeds = generator.write_crop_seeds(tmp_path / "seeds")
+    generator.generate(20260828, left, seeds)
+    generator.generate(20260828, right, seeds)
     left_files = sorted(p.relative_to(left) for p in left.rglob("*"))
     right_files = sorted(p.relative_to(right) for p in right.rglob("*"))
     assert left_files == right_files
