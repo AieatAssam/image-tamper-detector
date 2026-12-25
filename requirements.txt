@@ -1,20 +1,20 @@
-# Resolved 2026-08-28 against PyPI. See plan/reference/versions.lock.yaml
+# Resolved 2026-12-25 against PyPI. See plan/reference/versions.lock.yaml
 # for wheel-tag evidence of Python 3.14 compatibility.
 # Target: Python 3.14
 
 # --- web ---
 # Imported by backend/app/main.py and backend/app/api/endpoints.py.
-fastapi==0.141.1
+fastapi==0.168.4
 # Server process launched by scripts/start-docker.sh.
-uvicorn[standard]==0.52.4
+uvicorn[standard]==0.58.0
 # Models declared in backend/app/api/endpoints.py.
-pydantic==2.13.5
+pydantic==2.14.4
 # FastAPI multipart upload support used by backend/app/api/endpoints.py.
-python-multipart==0.0.32
+python-multipart==0.0.37
 
 # --- image analysis ---
 # Imported by backend/app/analysis/base.py, backend/app/analysis/*.py, and scripts/*.py.
-numpy==2.5.2
+numpy==2.5.5
 # Imported by backend/app/api/endpoints.py and backend/app/analysis/*.py.
 opencv-python-headless==4.14.0.94
 # Imported by backend/app/main.py, backend/app/api/endpoints.py, and backend/app/analysis/*.py.
@@ -24,8 +24,8 @@ scipy==1.18.1
 # Imported by backend/app/analysis/entropy.py and scripts/capture_baseline.py.
 scikit-image==0.26.0
 # Imported as pywt by backend/app/analysis/prnu.py.
-PyWavelets==1.9.0
+PyWavelets==1.10.0
 
 # --- provenance ---
 # Imported by backend/app/analysis/c2pa.py.
-c2pa-python==0.37.8
+c2pa-python==0.39.2
